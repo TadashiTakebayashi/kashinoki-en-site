@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>かしの木苑 – 川越市のショートステイ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 検索エンジンによるインデックスを防止するための設定 -->
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    /* 基本リセット */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Hiragino Kaku Gothic Pro', 'Meiryo', sans-serif;
+      color: #333;
+      line-height: 1.6;
+      background-color: #f7f7f7;
+    }
+    /* カラーパレット：ほのぼの荘のような柔らかいパステルカラーに変更 */
+    :root {
+      --primary: #8BCFA5;        /* 優しいグリーン */
+      --secondary: #F2C48D;      /* 柔らかいオレンジベージュ */
+      --highlight: #F9E6A1;      /* クリームイエローのアクセント */
+      --light: #FFFFFF;
+      --dark: #2F3E46;
+    }
+    /* ナビゲーションバー */
+    header {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 999;
+      background-color: var(--light);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    nav ul {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      list-style: none;
+      padding: 0.8rem;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: bold;
+      transition: color 0.3s ease;
+      padding: 0.4rem 0.6rem;
+      border-radius: 4px;
+    }
+    nav a:hover {
+      background-color: var(--highlight);
+      color: var(--dark);
+    }
+    /* ヒーローセクション */
+    .hero {
+      height: 80vh;
+      background-image: url('images/hero_gradient.png');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: left;
+      color: var(--dark);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    /* ヒーロー下部の波型区切り */
+    .wave svg {
+      display: block;
+      width: 100%;
+      height: 80px;
+    }
+    .wave path {
+      fill: var(--light);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin-left: 10%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+    }
+    .hero p {
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      color: var(--dark);
+    }
+
+    /* ヒーローの縦書きタグライン */
+    .hero-tagline {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-size: 1.6rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .button {
+      display: inline-block;
+      padding: 0.6rem 1.4rem;
+      background-color: var(--secondary);
+      color: var(--dark);
+      border-radius: 9999px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .button:hover {
+      background-color: var(--primary);
+      color: var(--dark);
+    }
+    /* ヒーロー内のコンタクトバナー */
+    .contact-banner {
+      position: absolute;
+      /* ナビゲーションバーの下に表示するため少し下げる */
+      top: 100px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      z-index: 2;
+    }
+    .contact-banner a {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.8rem;
+      background-color: var(--secondary);
+      border-radius: 20px;
+      color: var(--dark);
+      text-decoration: none;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      transition: background 0.3s;
+    }
+    .contact-banner a:hover {
+      background-color: var(--primary);
+    }
+    .contact-banner .icon {
+      width: 1rem;
+      height: 1rem;
+      display: inline-block;
+    }
+    .icon.phone::before {
+      content: '\260E'; /* telephone symbol */
+    }
+    .icon.email::before {
+      content: '\2709'; /* envelope symbol */
+    }
+    /* セクション共通 */
+    section {
+      padding: 80px 20px;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+      color: var(--primary);
+      text-align: center;
+    }
+    /* 施設紹介セクション */
+    .about-content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+    }
+    .about-content img {
+      flex: 1 1 300px;
+      max-width: 400px;
+      height: auto;
+      border-radius: 8px;
+    }
+    .about-content div {
+      flex: 2 1 400px;
+    }
+    .about-content p {
+      margin-bottom: 1rem;
+    }
+    /* サービスセクション */
+    .services-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .service-card {
+      flex: 1 1 300px;
+      background-color: var(--light);
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      padding: 1.5rem;
+      transition: transform 0.3s;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+    }
+    .service-card h3 {
+      margin-bottom: 0.8rem;
+      color: var(--secondary);
+    }
+    .service-card ul {
+      margin-left: 1rem;
+      list-style: disc;
+    }
+    .service-card li {
+      margin-bottom: 0.5rem;
+    }
+    /* カレンダーのスタイル */
+    .calendar {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      table-layout: fixed;
+    }
+    .calendar th {
+      padding: 0.6rem;
+      background-color: var(--primary);
+      color: var(--light);
+    }
+    .calendar td {
+      height: 80px;
+      padding: 0.3rem;
+      border: 1px solid #eee;
+      vertical-align: top;
+      position: relative;
+      font-size: 0.85rem;
+    }
+    .calendar .date-number {
+      font-weight: bold;
+    }
+    .calendar .status {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+    .calendar .available {
+      background-color: #e8f5ea;
+    }
+    .calendar .full {
+      background-color: #fde8e8;
+    }
+    .calendar .available .status {
+      color: var(--primary);
+    }
+    .calendar .full .status {
+      color: #d45d79;
+    }
+
+    .calendar .inactive {
+      background-color: #f1f1f1;
+      color: #aaa;
+    }
+
+    .calendar-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      gap: 1rem;
+    }
+    .calendar-nav button {
+      background-color: var(--secondary);
+      color: var(--dark);
+      border: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .calendar-nav button:hover {
+      background-color: var(--primary);
+    }
+    /* 採用情報セクション */
+    .recruitment {
+      background-color: #f0f7f3;
+      border-radius: 8px;
+      padding: 2rem;
+    }
+    .recruitment h3 {
+      color: var(--secondary);
+      margin-bottom: 1rem;
+    }
+    .recruitment p {
+      margin-bottom: 1rem;
+    }
+    .recruitment .cta {
+      text-align: center;
+      margin-top: 1rem;
+    }
+    /* お問い合わせセクション */
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .contact-info div {
+      flex: 1 1 300px;
+    }
+    .contact-info h3 {
+      color: var(--secondary);
+      margin-bottom: 0.5rem;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    form input, form textarea {
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    form button {
+      width: fit-content;
+      padding: 0.6rem 1.2rem;
+      background-color: var(--secondary);
+      color: var(--light);
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    form button:hover {
+      background-color: var(--primary);
+    }
+    footer {
+      background-color: var(--dark);
+      color: var(--light);
+      text-align: center;
+      padding: 1rem;
+    }
+    /* パスワードオーバーレイ */
+    #password-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--light);
+    }
+    .password-container {
+      background-color: #fff;
+      color: var(--dark);
+      padding: 2rem;
+      border-radius: 8px;
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .password-container h2 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+    .password-container input {
+      width: 100%;
+      padding: 0.6rem;
+      margin-bottom: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .password-container button {
+      padding: 0.6rem 1.2rem;
+      background-color: var(--primary);
+      color: var(--light);
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .password-container button:hover {
+      background-color: var(--secondary);
+    }
+    .password-container p {
+      margin-top: 0.5rem;
+      color: #e63946;
+    }
+    /* レスポンシブ対応 */
+    @media (max-width: 768px) {
+      .about-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      nav ul {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- パスワード入力のオーバーレイ -->
+  <div id="password-overlay">
+    <div class="password-container">
+      <h2>閲覧にはパスワードが必要です</h2>
+      <input type="password" id="password-input" placeholder="パスワードを入力してください" />
+      <button id="password-button">入室</button>
+      <p id="password-error" style="display:none;">パスワードが間違っています。</p>
+    </div>
+  </div>
+
+  <header>
+    <nav>
+      <ul>
+        <li><a href="#home">ホーム</a></li>
+        <li><a href="#about">施設紹介</a></li>
+        <li><a href="#services">サービス</a></li>
+        <li><a href="#availability">空き状況</a></li>
+        <li><a href="#recruitment">採用情報</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+        <li><a href="admin.html">管理画面</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ヒーローセクション -->
+  <section id="home" class="hero">
+    <!-- ヒーローのテキストコンテンツ -->
+    <div class="hero-content">
+      <div class="hero-tagline">あなたと一緒に</div>
+      <h1>かしの木苑</h1>
+      <p>温もりと安心のショートステイ</p>
+      <a href="#about" class="button">施設紹介へ</a>
+    </div>
+    <!-- コンタクトバナー：電話・メール問い合わせ -->
+    <div class="contact-banner">
+      <a href="tel:049-239-6400"><span class="icon phone"></span> 電話で問合せ</a>
+      <a href="mailto:sskashinoki@saitamafukushinet.com"><span class="icon email"></span> メールで問合せ</a>
+    </div>
+  </section>
+
+  <!-- 波型区切り -->
+  <div class="wave">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M0 0V46.29c47.68 22.74 103.72 29.34 158 16 72-18.17 147.74-65.18 218-57 65.81 7.63 129.33 46.47 195 40 66.31-6.54 128-57 190.22-47.4 56.9 8.64 108.22 60.64 162 64 48.86 3 95.91-30.6 139.78-28.36 26.66 1.37 51.33 15.93 77 26.67V0z"></path>
+    </svg>
+  </div>
+
+  <!-- 施設紹介 -->
+  <section id="about">
+    <div class="container">
+      <h2>施設紹介</h2>
+      <div class="about-content">
+        <img src="images/kaigo_facility.png" alt="施設のイラスト" />
+        <div>
+          <p>
+            かしの木苑は、埼玉県川越市にあるショートステイ専用の介護施設です。JR川越線笠幡駅から徒歩7分の便利な立地にあり、小規模で全室個室の環境を提供しています【859822775495348†L24-L29】。施設内には雑誌や新聞を配置したリラックススペースがあり、季節ごとのレクリエーションも行われます【859822775495348†L52-L56】。
+          </p>
+          <p>
+            当施設のショートステイは1泊からの滞在が可能で、飲み物メニューを充実させて水分補給を促すなど、ご利用者の健康にも配慮しています【859822775495348†L52-L55】。全室個室でプライベート空間を確保し、雑誌・新聞や季節ごとのレクリエーションをご用意するなど、くつろぎの時間をお過ごしいただけます【859822775495348†L52-L56】。
+          </p>
+          <p>
+            私たちは「また行きたい」と思っていただけるよう、ご利用者やご家族の立場に寄り添い、一人ひとりに合わせた支援と機能訓練を行っています【771462862170884†L62-L69】。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- サービス紹介 -->
+  <section id="services">
+    <div class="container">
+      <h2>サービス</h2>
+      <div class="services-list">
+        <!-- ショートステイのみ -->
+        <div class="service-card">
+          <h3>ショートステイ</h3>
+          <ul>
+            <li>小規模施設で全室個室、プライベート空間を確保【859822775495348†L52-L54】</li>
+            <li>飲み物メニュー充実で水分補給をサポート【859822775495348†L52-L54】</li>
+            <li>雑誌・新聞や季節レクリエーションでゆったり過ごせる【859822775495348†L52-L56】</li>
+            <li>ご自宅の部屋がひとつ増えたような感覚で利用できる【859822775495348†L52-L56】</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 空き状況 -->
+  <section id="availability">
+    <div class="container">
+      <h2>空き状況</h2>
+      <!-- カレンダー ナビゲーション -->
+      <div class="calendar-nav">
+        <button id="prev-month">&#171; 前月</button>
+        <span id="month-label"></span>
+        <button id="next-month">翌月 &#187;</button>
+      </div>
+      <table id="stay-calendar" class="calendar"></table>
+    </div>
+  </section>
+
+  <!-- 採用情報 -->
+  <section id="recruitment">
+    <div class="container">
+      <h2>採用情報</h2>
+      <div class="recruitment">
+        <h3>人材募集のお知らせ</h3>
+        <p>
+          かしの木苑では、ご利用者に寄り添いながら支援してくださる介護スタッフを募集しています。小規模ならではのアットホームな雰囲気の中で、一人ひとりとじっくり向き合うことができます。資格取得支援や研修制度もあり、未経験の方でも安心して働けます。
+        </p>
+        <p>
+          当ホームページではショートステイの空き状況をカレンダー形式で確認できるようにし、電話での問い合わせ対応を減らすことで現場スタッフの負担軽減を図っています。求人ページでは仕事内容や働く環境を詳しく紹介し、応募フォームを設置することで採用活動の効率化にもつなげます。
+        </p>
+        <div class="cta">
+          <a href="#contact" class="button">応募・お問い合わせはこちら</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- お問い合わせ -->
+  <section id="contact">
+    <div class="container">
+      <h2>お問い合わせ</h2>
+      <div class="contact-info">
+        <div>
+          <h3>施設情報</h3>
+          <p>〒350-1175 埼玉県川越市笠幡3685-40</p>
+          <p>電話：049-239-6400</p>
+          <p>メール：sskashinoki@saitamafukushinet.com</p>
+          <p>アクセス：JR川越線「笠幡駅」より徒歩7分【859822775495348†L24-L29】</p>
+        </div>
+        <div>
+          <h3>お問い合わせフォーム</h3>
+          <form onsubmit="event.preventDefault(); alert('送信ありがとうございました。現在このフォームはデモ用です。');">
+            <input type="text" placeholder="お名前" required />
+            <input type="email" placeholder="メールアドレス" required />
+            <textarea rows="4" placeholder="お問い合わせ内容" required></textarea>
+            <button type="submit">送信</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 かしの木苑. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // パスワード制御
+    (function() {
+      const correctPassword = 'kashinoki2025';
+      const overlay = document.getElementById('password-overlay');
+      const input = document.getElementById('password-input');
+      const button = document.getElementById('password-button');
+      const error = document.getElementById('password-error');
+      button.addEventListener('click', function() {
+        const entered = input.value;
+        if (entered === correctPassword) {
+          overlay.style.display = 'none';
+        } else {
+          error.style.display = 'block';
+        }
+      });
+      input.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          button.click();
+        }
+      });
+    })();
+
+    // カレンダー表示（ショートステイのみ）
+    (function() {
+      const calendarEl = document.getElementById('stay-calendar');
+      const monthLabel = document.getElementById('month-label');
+      const prevBtn = document.getElementById('prev-month');
+      const nextBtn = document.getElementById('next-month');
+
+      // 現在の表示月を管理
+      let currentDate = new Date();
+      currentDate.setDate(1);
+
+      // localStorageから空き状況データを取得
+      function loadAvailability() {
+        try {
+          const data = JSON.parse(localStorage.getItem('stayAvailability'));
+          return data || {};
+        } catch(e) {
+          return {};
+        }
+      }
+
+      function renderCalendar() {
+        const availability = loadAvailability();
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+        // 月ラベル更新
+        monthLabel.textContent = `${year}年${month + 1}月`;
+        // カレンダーを空に
+        calendarEl.innerHTML = '';
+        // ヘッダ
+        const headerRow = document.createElement('tr');
+        const weekdays = ['日','月','火','水','木','金','土'];
+        weekdays.forEach(day => {
+          const th = document.createElement('th');
+          th.textContent = day;
+          headerRow.appendChild(th);
+        });
+        calendarEl.appendChild(headerRow);
+        // 日付計算
+        const firstDay = new Date(year, month, 1);
+        const startDay = firstDay.getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const daysInPrevMonth = new Date(year, month, 0).getDate();
+        let dateCounter = 1;
+        // 6週間の表示
+        for (let i = 0; i < 6; i++) {
+          const row = document.createElement('tr');
+          for (let j = 0; j < 7; j++) {
+            const cell = document.createElement('td');
+            const dateDiv = document.createElement('div');
+            dateDiv.className = 'date-number';
+            const statusSpan = document.createElement('span');
+            statusSpan.className = 'status';
+            let thisDate;
+            if (i === 0 && j < startDay) {
+              // 前月日付
+              const d = daysInPrevMonth - startDay + j + 1;
+              dateDiv.textContent = d;
+              cell.classList.add('inactive');
+            } else if (dateCounter > daysInMonth) {
+              // 次月日付
+              const d = dateCounter - daysInMonth;
+              dateDiv.textContent = d;
+              cell.classList.add('inactive');
+              dateCounter++;
+            } else {
+              // 現在月
+              const d = dateCounter;
+              dateDiv.textContent = d;
+              // 完全な日付文字列を作成
+              const monthString = ('0' + (month + 1)).slice(-2);
+              const dateString = ('0' + d).slice(-2);
+              thisDate = `${year}-${monthString}-${dateString}`;
+              // 空き状況を取得
+              const status = availability[thisDate] || 'available';
+              cell.classList.add(status);
+              statusSpan.textContent = status === 'available' ? '◯' : '×';
+              dateCounter++;
+            }
+            cell.appendChild(dateDiv);
+            cell.appendChild(statusSpan);
+            row.appendChild(cell);
+          }
+          calendarEl.appendChild(row);
+        }
+      }
+
+      prevBtn.addEventListener('click', function() {
+        currentDate.setMonth(currentDate.getMonth() - 1);
+        renderCalendar();
+      });
+      nextBtn.addEventListener('click', function() {
+        currentDate.setMonth(currentDate.getMonth() + 1);
+        renderCalendar();
+      });
+      // 初期表示
+      renderCalendar();
+    })();
+  </script>
+</body>
+</html>
